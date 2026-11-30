@@ -347,7 +347,9 @@ class ConversationRunner(
 
     private suspend fun isApproved(chatId: String, round: StreamingDraft, call: ToolCall, settings: ToolSettings): Boolean {
         val globalSystemAsk = settings.systemActionsRequireAsk && ApprovalRisk.requiresSystemConfirmation(call.name)
-        if ((!globalSystemAsk && tools.permission(call.name, settings) != ToolPermission.ASK) || approvals.isAllowedForSession(chatId, call.name)) return true
+        // A global system-action ASK policy always wins over per-tool AUTO and session grants.
+        // Session approval is honored only when the global safety gate is disabled.
+        if (!globalSystemAsk && (tools.permission(call.name, settings) != ToolPermission.ASK || approvals.isAllowedForSession(chatId, call.name))) return true
         publish(chatId, round.copy(awaitingCallId = call.id))
         return approvals.request(chatId, call)
     }
