@@ -29,7 +29,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class CapabilityFilter { VISION, REASONING, IMAGES }
+enum class CapabilityFilter { VISION, REASONING, IMAGES, FREE }
 
 data class ModelRow(val info: ModelInfo, val family: ModelFamily?, val traits: ModelTraits)
 
@@ -150,7 +150,8 @@ class ModelPickerViewModel(
     private data class Filters(val text: String, val capabilities: Set<CapabilityFilter>, val vendor: ModelVendor?) {
         fun apply(rows: List<ModelRow>): List<ModelRow> = rows.filter { row ->
             (vendor == null || row.family?.vendor == vendor) &&
-                capabilities.all { row.traits.matches(it) } &&
+                capabilities.filterNot { it == CapabilityFilter.FREE }.all { row.traits.matches(it) } &&
+                (CapabilityFilter.FREE !in capabilities || row.info.pricing?.let { it.inputPerMillion == 0.0 && it.outputPerMillion == 0.0 } == true) &&
                 (text.isEmpty() || row.matches(text))
         }
 
