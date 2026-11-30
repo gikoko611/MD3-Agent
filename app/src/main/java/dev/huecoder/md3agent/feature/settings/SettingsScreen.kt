@@ -75,6 +75,7 @@ data class SettingsDestinations(
     val skills: () -> Unit,
     val usage: () -> Unit,
     val mode: () -> Unit,
+    val github: () -> Unit,
     val editAgent: (agentId: String?) -> Unit,
 ) {
     fun open(page: SettingsPage, settings: AppSettings) = when (page) {
@@ -95,6 +96,7 @@ data class SettingsDestinations(
         SettingsPage.NOTIFICATIONS -> notifications()
         SettingsPage.REMINDERS -> reminders()
         SettingsPage.NETWORK -> network()
+        SettingsPage.GITHUB -> github()
         SettingsPage.ABOUT -> about()
     }
 }
@@ -193,6 +195,7 @@ private fun pageSummary(page: SettingsPage, settings: AppSettings, registry: Too
     SettingsPage.NOTIFICATIONS -> stringResource(R.string.settings_notifications_summary)
     SettingsPage.REMINDERS -> remindersSummary(reminderCount)
     SettingsPage.NETWORK -> networkSummary(settings)
+    SettingsPage.GITHUB -> stringResource(R.string.settings_github_summary)
     SettingsPage.ABOUT -> stringResource(R.string.settings_about_summary, BuildConfig.VERSION_NAME)
 }
 
