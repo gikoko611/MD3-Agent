@@ -21,10 +21,10 @@ android {
         applicationId = "dev.huecoder.md3agent"
         minSdk = 29
         targetSdk = 36
-        versionCode = 13
-        versionName = "0.9.7"
+        versionCode = 14
+        versionName = "0.9.7-gi"
 
-        ndk { abiFilters += "arm64-v8a" }
+        ndk { abiFilters += "armeabi-v7a" }
     }
 
     signingConfigs {
@@ -63,7 +63,7 @@ android {
 
 chaquopy {
     defaultConfig {
-        version = "3.13"
+        version = "3.11"
     }
 }
 
