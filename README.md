@@ -102,6 +102,9 @@ Tools that come from MCP servers always start as Ask.
 
 </details>
 
+**Browser search and downloads (GI Agent port)**
+- The existing web search, Chrome phone-control, Termux shell and shared-storage file tools can be combined to search Google in Chrome and save downloads. See [the browser and downloads guide](docs/GI-AGENT-BROWSER-DOWNLOADS.md) for setup and limits.
+
 **Plugins and skills (GI Agent port)**
 - Plugins connect through remote Model Context Protocol (MCP) servers using Streamable HTTP. Configure the server URL, bearer token or custom headers, then test it. Discovered tools appear in Settings → Tools and start with Ask permission.
 - Skills can be imported as a standalone `SKILL.md`, a `.zip` archive containing one or more skill folders, a GitHub repository/folder link, or a raw GitHub file link. Each skill needs YAML frontmatter with `name` and `description`.
