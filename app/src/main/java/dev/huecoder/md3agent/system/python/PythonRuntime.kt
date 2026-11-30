@@ -61,7 +61,7 @@ class PythonRuntime(private val context: Context) {
     }
 
     private companion object {
-        const val PYTHON_VERSION = "3.13"
+        const val PYTHON_VERSION = "3.11"
         const val RUNNER_MODULE = "md3_runner"
         const val START_FUNCTION = "start"
         const val WAIT_FUNCTION = "wait"
