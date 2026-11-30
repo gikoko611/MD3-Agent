@@ -46,6 +46,7 @@ import dev.huecoder.md3agent.feature.settings.MemorySettingsScreen
 import dev.huecoder.md3agent.feature.settings.SkillsScreen
 import dev.huecoder.md3agent.feature.settings.UsageScreen
 import dev.huecoder.md3agent.feature.settings.NetworkSettingsScreen
+import dev.huecoder.md3agent.feature.settings.GitHubSettingsScreen
 import dev.huecoder.md3agent.feature.settings.NotificationSettingsScreen
 import dev.huecoder.md3agent.feature.settings.ProviderEditorScreen
 import dev.huecoder.md3agent.feature.settings.SettingsDestinations
@@ -136,6 +137,7 @@ private fun AppNavGraph(start: Any, chatToOpen: String?, onChatOpened: () -> Uni
                     skills = { navController.navigate(SkillsRoute) },
                     usage = { navController.navigate(UsageRoute) },
                     mode = { navController.navigate(ModeRoute) },
+                    github = { navController.navigate(GitHubSettingsRoute) },
                     editAgent = { navController.navigate(AgentEditorRoute(it)) },
                 ),
             )
@@ -197,6 +199,7 @@ private fun AppNavGraph(start: Any, chatToOpen: String?, onChatOpened: () -> Uni
         }
         screen<MemorySettingsRoute>(backMotion) { MemorySettingsScreen(onBack = navController::popBackStack) }
         screen<NetworkSettingsRoute>(backMotion) { NetworkSettingsScreen(onBack = navController::popBackStack) }
+        screen<GitHubSettingsRoute>(backMotion) { GitHubSettingsScreen(onBack = navController::popBackStack) }
         screen<ToolSettingsRoute>(backMotion) { ToolSettingsScreen(onBack = navController::popBackStack) }
         screen<SkillsRoute>(backMotion) { SkillsScreen(onBack = navController::popBackStack) }
         screen<UsageRoute>(backMotion) { UsageScreen(onBack = navController::popBackStack) }
