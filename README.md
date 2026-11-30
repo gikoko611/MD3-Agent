@@ -102,6 +102,11 @@ Tools that come from MCP servers always start as Ask.
 
 </details>
 
+**Plugins and skills (GI Agent port)**
+- Plugins connect through remote Model Context Protocol (MCP) servers using Streamable HTTP. Configure the server URL, bearer token or custom headers, then test it. Discovered tools appear in Settings → Tools and start with Ask permission.
+- Skills can be imported as a standalone `SKILL.md`, a `.zip` archive containing one or more skill folders, a GitHub repository/folder link, or a raw GitHub file link. Each skill needs YAML frontmatter with `name` and `description`.
+- Local MCP stdio processes and arbitrary executable plugin packages are not supported by this Android build. Use a remote HTTP MCP endpoint instead.
+
 **MCP**
 - Remote servers over Streamable HTTP, with a bearer token or OAuth (metadata discovery, dynamic client registration, PKCE).
 - Server tools show up as `mcp_<server>_<tool>`, server instructions go into the prompt, and elicitation requests appear as forms in the chat.
