@@ -14,7 +14,7 @@
     <string name="settings_section_capabilities">Capabilities</string>
     <string name="settings_tools">Tools</string>
     <string name="tools_system_ask_title">Ask before system actions</string>
-    <string name="tools_system_ask_summary">Require approval before phone control, shell commands, file changes, and sending files. Per-tool Off settings still block access.</string>
+    <string name="tools_system_ask_summary">Require approval before phone control, screen reading, shell commands, background command stops, file changes, connected MCP tools, and sending files. Per-tool Off settings still block access.</string>
     <string name="settings_tools_summary">%1$d of %2$d enabled · search, weather, screen</string>
     <string name="settings_section_providers">Providers</string>
     <string name="settings_provider_active">Active</string>
