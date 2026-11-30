@@ -445,10 +445,10 @@
     <string name="permission_microphone_summary">Voice input and dictation</string>
     <string name="settings_access_summary">%1$s · files: %2$s</string>
     <string name="settings_access_summary_not_assistant">Not set as the default assistant</string>
-    <string name="settings_mcp">MCP servers</string>
+    <string name="settings_mcp">Plugins &amp; MCP servers</string>
     <string name="settings_mcp_summary_none">Not connected</string>
     <string name="mcp_section_servers">Servers</string>
-    <string name="mcp_servers_hint">Remote MCP servers over Streamable HTTP. Each server lists its tools below it: turn them on or off and choose whether they ask first. New tools ask before running.</string>
+    <string name="mcp_servers_hint">Connect remote plugins through MCP Streamable HTTP. Add a server URL and token or headers, test it, then set each discovered tool to Off, Ask or Auto. New tools ask before running.</string>
     <string name="mcp_server_edit">Edit server</string>
     <string name="mcp_add_server">Add server</string>
     <string name="mcp_reconnect">Reconnect</string>
