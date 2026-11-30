@@ -32,6 +32,7 @@ import dev.huecoder.md3agent.data.settings.SearchBackend
 import dev.huecoder.md3agent.data.settings.SearchSettings
 import dev.huecoder.md3agent.data.settings.ToolSettings
 import dev.huecoder.md3agent.ui.components.rememberSectionFolds
+import dev.huecoder.md3agent.ui.components.LabeledSwitch
 import dev.huecoder.md3agent.ui.components.SaveAction
 import dev.huecoder.md3agent.ui.components.SearchField
 import dev.huecoder.md3agent.ui.components.SettingsScaffold
@@ -70,6 +71,13 @@ fun ToolSettingsScreen(onBack: () -> Unit) {
     SettingsScaffold(stringResource(R.string.settings_tools), onBack, save = save) { padding ->
         val current = tools ?: return@SettingsScaffold
         Column(Modifier.fillMaxSize().padding(padding)) {
+            LabeledSwitch(
+                title = stringResource(R.string.tools_system_ask_title),
+                summary = stringResource(R.string.tools_system_ask_summary),
+                checked = current.systemActionsRequireAsk,
+                onCheckedChange = { tools = current.copy(systemActionsRequireAsk = it) },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
             SearchField(query, { query = it }, stringResource(R.string.tools_search_hint), Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
             ToolJumpBar(anchors.groups, currentGroup, onSelect = { group -> scope.launch { anchors.scrollTo(group, scroll) } })
             Column(
