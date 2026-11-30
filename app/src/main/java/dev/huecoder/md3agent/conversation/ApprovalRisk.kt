@@ -18,13 +18,17 @@ import dev.huecoder.md3agent.tools.phone.PhoneActionTool
 import dev.huecoder.md3agent.tools.phone.PhoneHandoffTool
 import dev.huecoder.md3agent.tools.phone.PhoneScreenTool
 import dev.huecoder.md3agent.tools.phone.PhoneScreenshotTool
+import dev.huecoder.md3agent.tools.ReadScreenTool
 import dev.huecoder.md3agent.tools.system.RunCommandTool
 import dev.huecoder.md3agent.tools.system.RunPythonTool
+import dev.huecoder.md3agent.tools.system.StopCommandTool
 
 object ApprovalRisk {
     private val SENSITIVE_TOOLS = setOf(
         RunCommandTool.NAME,
         RunPythonTool.NAME,
+        StopCommandTool.NAME,
+        ReadScreenTool.NAME,
         WriteFileTool.NAME,
         EditFileTool.NAME,
         PhoneScreenTool.NAME,
