@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.Auto_awesome
 import com.composables.icons.materialsymbols.rounded.Chat
+import com.composables.icons.materialsymbols.rounded.Code
 import com.composables.icons.materialsymbols.rounded.Dns
 import com.composables.icons.materialsymbols.rounded.Extension
 import com.composables.icons.materialsymbols.rounded.Face
@@ -55,6 +56,7 @@ enum class SettingsPage(
     NOTIFICATIONS(MaterialSymbols.Rounded.Notification_settings, R.string.settings_notifications, SettingsSection.SYSTEM),
     REMINDERS(MaterialSymbols.Rounded.Notifications_active, R.string.settings_reminders, SettingsSection.SYSTEM),
     NETWORK(MaterialSymbols.Rounded.Dns, R.string.settings_network, SettingsSection.APP),
+    GITHUB(MaterialSymbols.Rounded.Code, R.string.settings_github, SettingsSection.APP),
     ABOUT(MaterialSymbols.Rounded.Info, R.string.settings_about, SettingsSection.APP),
     ;
 
