@@ -10,6 +10,7 @@ enum class ToolPermission { OFF, ASK, AUTO }
 data class ToolSettings(
     @SerialName("disabledTools") private val legacyDisabled: Set<String> = emptySet(),
     val permissions: Map<String, ToolPermission> = emptyMap(),
+    val systemActionsRequireAsk: Boolean = true,
     val weather: WeatherSettings = WeatherSettings(),
     val search: SearchSettings = SearchSettings(),
     val fetch: FetchSettings = FetchSettings(),
