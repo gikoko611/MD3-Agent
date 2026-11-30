@@ -1,0 +1,50 @@
+name: GI Agent ARM32 GitHub Release
+
+on:
+  push:
+    branches:
+      - "port/armeabi-v7a-gi-agent"
+    paths:
+      - ".github/workflows/release-arm32.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-arm32:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Build installable ARM32 APK
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Verify APK package and ARM32 ABI
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)/aapt" dump badging "$APK" | grep -E "package:|application-label:"
+          unzip -l "$APK" | grep -E "lib/armeabi-v7a/.*\\.so" | head -n 20
+          if unzip -l "$APK" | grep -q "lib/arm64-v8a/"; then
+            echo "::error::Unexpected arm64 native libraries in ARM32 release"
+            exit 1
+          fi
+          cp "$APK" "GI-Agent-0.9.7-gi-arm32.apk"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v0.9.7-gi
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "GI-Agent-0.9.7-gi-arm32.apk" --clobber
+          else
+            gh release create "$TAG" "GI-Agent-0.9.7-gi-arm32.apk" \
+              --target "$GITHUB_SHA" \
+              --title "GI Agent 0.9.7 GI — Android ARM32" \
+              --notes "First GI Agent ARM32 release for Android 10+ (armeabi-v7a). Built from commit $GITHUB_SHA. This is a debug-signed APK for direct installation and testing. Device runtime validation on Redmi 9A is still pending."
+          fi
