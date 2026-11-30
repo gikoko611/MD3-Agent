@@ -15,6 +15,7 @@ import dev.huecoder.md3agent.tools.memory.MemorySaveTool
 import dev.huecoder.md3agent.tools.memory.MemorySearchTool
 import dev.huecoder.md3agent.tools.memory.MemoryUpdateTool
 import dev.huecoder.md3agent.tools.phone.PhoneActionTool
+import dev.huecoder.md3agent.tools.phone.PhoneHandoffTool
 import dev.huecoder.md3agent.tools.phone.PhoneScreenTool
 import dev.huecoder.md3agent.tools.phone.PhoneScreenshotTool
 import dev.huecoder.md3agent.tools.system.RunCommandTool
@@ -29,6 +30,7 @@ object ApprovalRisk {
         PhoneScreenTool.NAME,
         PhoneScreenshotTool.NAME,
         PhoneActionTool.NAME,
+        PhoneHandoffTool.NAME,
     )
 
     private val PRIVATE_TOOLS = setOf(
@@ -48,4 +50,8 @@ object ApprovalRisk {
     fun requiresUnlock(toolName: String): Boolean = toolName in SENSITIVE_TOOLS || McpTool.isMcpName(toolName)
 
     fun requiresConfirmationWhenLocked(toolName: String): Boolean = requiresUnlock(toolName) || toolName in PRIVATE_TOOLS
+
+    /** Actions that should always pass through the user's global system-action approval gate. */
+    fun requiresSystemConfirmation(toolName: String): Boolean =
+        toolName in SENSITIVE_TOOLS || toolName == SendFilesTool.NAME || McpTool.isMcpName(toolName)
 }
