@@ -346,7 +346,8 @@ class ConversationRunner(
     }
 
     private suspend fun isApproved(chatId: String, round: StreamingDraft, call: ToolCall, settings: ToolSettings): Boolean {
-        if (tools.permission(call.name, settings) != ToolPermission.ASK || approvals.isAllowedForSession(chatId, call.name)) return true
+        val globalSystemAsk = settings.systemActionsRequireAsk && ApprovalRisk.requiresSystemConfirmation(call.name)
+        if ((!globalSystemAsk && tools.permission(call.name, settings) != ToolPermission.ASK) || approvals.isAllowedForSession(chatId, call.name)) return true
         publish(chatId, round.copy(awaitingCallId = call.id))
         return approvals.request(chatId, call)
     }
