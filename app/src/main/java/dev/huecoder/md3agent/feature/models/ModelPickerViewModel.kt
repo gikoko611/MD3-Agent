@@ -165,6 +165,8 @@ class ModelPickerViewModel(
             CapabilityFilter.VISION -> vision
             CapabilityFilter.REASONING -> reasoning
             CapabilityFilter.IMAGES -> generatesImages
+            // FREE pricing is evaluated separately in Filters.apply.
+            CapabilityFilter.FREE -> true
         }
     }
 
