@@ -497,6 +497,7 @@
     <string name="model_filter_vision">Vision</string>
     <string name="model_filter_reasoning">Reasoning</string>
     <string name="model_filter_images">Image generation</string>
+    <string name="model_filter_free">Free only</string>
     <string name="model_empty">No models match</string>
     <string name="model_context">%1$s context</string>
     <string name="model_reasoning">Reasoning effort</string>
