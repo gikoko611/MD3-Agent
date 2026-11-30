@@ -142,6 +142,11 @@ private fun ColumnScope.ModelTab(
             CapabilityChip(CapabilityFilter.VISION in capabilities, MaterialSymbols.Rounded.Visibility, R.string.model_filter_vision) { viewModel.toggle(CapabilityFilter.VISION) }
             CapabilityChip(CapabilityFilter.REASONING in capabilities, MaterialSymbols.Rounded.Neurology, R.string.model_filter_reasoning) { viewModel.toggle(CapabilityFilter.REASONING) }
             CapabilityChip(CapabilityFilter.IMAGES in capabilities, MaterialSymbols.Rounded.Image, R.string.model_filter_images) { viewModel.toggle(CapabilityFilter.IMAGES) }
+            FilterChip(
+                selected = CapabilityFilter.FREE in capabilities,
+                onClick = { viewModel.toggle(CapabilityFilter.FREE) },
+                label = { Text(stringResource(R.string.model_filter_free)) },
+            )
             if (state.vendors.isNotEmpty()) VerticalDivider(Modifier.padding(vertical = 8.dp).size(width = 1.dp, height = 24.dp).align(Alignment.CenterVertically))
             state.vendors.forEach { item -> VendorChip(item, item == vendor) { viewModel.toggle(item) } }
         }
